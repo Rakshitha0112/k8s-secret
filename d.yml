@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: d1
+spec:
+  template:
+    metadata:
+      name: pod1
+      labels:
+        app: web1
+        web: app1
+    spec:
+      containers:
+      - name: container
+        image: nginx
+        ports:
+        - containerPort: 80
+  
+  replicas: 4
+  selector:
+    matchLabels:
+      app: web1
+      web: app1
+   
