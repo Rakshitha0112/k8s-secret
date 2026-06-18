@@ -15,7 +15,9 @@ spec:
         image: nginx
         ports:
         - containerPort: 80
-  
+        envFrom:
+          - secretRef:
+             name: s2
   replicas: 4
   selector:
     matchLabels:
