@@ -17,7 +17,7 @@ spec:
         - containerPort: 80
         envFrom:
           - secretRef:
-             name: s2
+             name: s5
   replicas: 4
   selector:
     matchLabels:
